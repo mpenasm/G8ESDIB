@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festes de Mallorca | Sa Festa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Estilos.css">
+    <!-- Solo para los elementos que genera festes.js -->
+    <style>
+        [hidden] { display: none !important; }
+        .festes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+        .festes-grid .foto_festa { aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1rem; }
+        .festes-grid h2 { font-size: 1.5rem; }
+        .filtres-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+        .filtres-fila .campo { margin-bottom: 0; }
+        .descripcio { white-space: pre-line; }
+    </style>
+</head>
+<body id="inici">
+    <header>
+        <div class="contenedor cabecera">
+            <a href="index.html"><img class="img-header" src="imagenes/Safesta_letras.png" alt="Sa Festa"></a>
+            <nav aria-label="Navegació principal">
+                <a href="index.html">Inici</a>
+                <a href="Festes.html">Festes</a>
+                <a href="#">Calendari</a>
+                <a href="#">Mapa</a>
+                <a href="Sobre_safesta.html">Sobre Sa Festa</a>
+                <a href="Contacte.html">Contacte</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- LISTADO: Festes.html -->
+        <div id="vista-llistat" hidden>
+            <h1>Festes de Mallorca</h1>
+            <p class="subtitulo">Cerca per nom o poble i filtra per tipus de festa.</p>
+
+            <form class="filtros filtres-fila" id="filtres" role="search">
+                <div class="campo">
+                    <label for="cerca">Cerca</label>
+                    <input type="search" id="cerca" name="cerca" placeholder="Cerca una festa o un poble">
+                </div>
+                <div class="campo">
+                    <label for="tipus">Tipus</label>
+                    <select id="tipus" name="tipus">
+                        <option value="">Tots els tipus</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="ordre">Ordena per</label>
+                    <select id="ordre" name="ordre">
+                        <option value="properes">Properes primer</option>
+                        <option value="nom">Nom (A-Z)</option>
+                    </select>
+                </div>
+            </form>
+
+            <section aria-label="Llistat de festes">
+                <p class="etiqueta" id="total" role="status"></p>
+                <div class="festes-grid" id="resultats"></div>
+            </section>
+        </div>
+
+        <!-- FICHA: Festes.html?id=... -->
+        <div id="vista-detall" hidden>
+            <p class="ruta"><a href="Festes.html">Festes de Mallorca</a><span id="d-ruta"></span></p>
+            <h1 id="d-nom"></h1>
+            <p class="subtitulo" id="d-tipus"></p>
+
+            <div class="presentacion">
+                <div class="imagen-festa" id="d-foto"></div>
+                <aside class="ficha">
+                    <h2>La festa, d’un cop d’ull</h2>
+                    <p><strong>Data</strong><br><span id="d-data"></span></p>
+                    <p><strong>Lloc</strong><br><span id="d-lloc"></span></p>
+                    <div class="botones">
+                        <a class="boton verde" id="d-mapa" target="_blank" rel="noopener">Com arribar-hi</a>
+                    </div>
+                </aside>
+            </div>
+
+            <section class="informacion" id="d-tradicio">
+                <h2>La tradició</h2>
+                <p class="descripcio" id="d-descripcio"></p>
+            </section>
+
+            <section id="d-galeria">
+                <h2>Més fotos</h2>
+                <div class="festes-grid" id="d-fotos"></div>
+            </section>
+        </div>
+
+        <p class="aviso" id="missatge" role="status">Carregant les festes…</p>
+    </main>
+
+    <footer id="projecte">
+        <div class="pie contenedor">
+            <div class="footer-presentacion">
+                <img class="img-footer" src="imagenes/Safesta_siurell.png" alt="Sa Festa, festes i tradicions de Mallorca" width="1100" height="763">
+                <p>Sa Festa reuneix en un sol lloc les festes, les fires i les tradicions dels pobles de Mallorca. És un projecte independent: no és l’agenda oficial de cap institució.</p>
+            </div>
+            <div class="footer-columna">
+                <h2>Explora</h2>
+                <a href="index.html">Inici</a>
+                <a href="Festes.html">Festes</a>
+                <a href="#inici">Torna a dalt</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="festes.js" defer></script>
+</body>
+</html>

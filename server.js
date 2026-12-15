@@ -50,6 +50,14 @@ function blobUrlWithSas(blobName) {
   });
 }
 
+// Helper: añade a cada foto su URL temporal
+function photosWithUrls(photos) {
+  return Promise.all((photos || []).map(async p => ({
+    ...p,
+    url: await blobUrlWithSas(p.blobName)
+  })));
+}
+
 // Middlewares de seguridad y utilidades
 app.use(helmet({
   contentSecurityPolicy: {
@@ -169,7 +177,10 @@ app.get('/api/fiestas', async (req, res) => {
       .sort({ _id: -1 })
       .toArray();
 
-    res.json(fiestas);
+    res.json(await Promise.all(fiestas.map(async f => ({
+      ...f,
+      photos: await photosWithUrls(f.photos)
+    }))));
 
   } catch (err) {
     console.error('Error en GET /api/fiestas:', err);
@@ -373,12 +384,7 @@ app.get('/api/fiestas/:id/photos', async (req, res) => {
       });
     }
 
-    const out = await Promise.all((fiesta.photos || []).map(async p => ({
-      ...p,
-      url: await blobUrlWithSas(p.blobName)
-    })));
-
-    res.json(out);
+    res.json(await photosWithUrls(fiesta.photos));
 
   } catch (e) {
     res.status(400).json({
