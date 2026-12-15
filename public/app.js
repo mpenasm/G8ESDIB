@@ -1,7 +1,7 @@
 
 // CONFIG
-const API_BASE = 'http://127.0.0.1:4000/api';
-// const API_BASE = 'https://esdibdemo.azurewebsites.net/api';
+// Ruta relativa: el mismo servidor sirve la web y la API (en local y en Azure)
+const API_BASE = '/api';
 
 // Estado
 let editingId = null;
@@ -36,6 +36,17 @@ function normId(fiesta) {
   }
 }
 
+// Saca el mensaje de error de una respuesta de la API
+async function errorMessage(res) {
+  const text = await res.text().catch(() => '');
+
+  try {
+    return JSON.parse(text).error || text;
+  } catch {
+    return text || 'Error de red';
+  }
+}
+
 // Función para errores y cabeceras
 async function apiFetch(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -47,8 +58,7 @@ async function apiFetch(path, options = {}) {
   });
 
   if (!res.ok) {
-    const msg = await res.text().catch(() => 'Error');
-    throw new Error(msg || 'Error de red');
+    throw new Error(await errorMessage(res));
   }
 
   return res.status !== 204 ? res.json() : null;
@@ -257,7 +267,7 @@ async function onSubmitForm(ev) {
       body: fd
     });
 
-    if (!res.ok) throw new Error(await res.text());
+    if (!res.ok) throw new Error(await errorMessage(res));
 
     alert('Fiesta creada');
 
@@ -279,13 +289,12 @@ function resetForm() {
 
   editingId = null;
 
-  const label = document.querySelector('#upload-button label');
-  if (label) label.textContent = 'SUBIR';
+  q('upload-button').textContent = 'Subir';
 
   q('cancel-edit').style.display = 'none';
 
-  const title = document.querySelector('.title');
-  if (title) title.textContent = 'UPLOAD FESTA';
+  const title = document.querySelector('#main_content h1');
+  if (title) title.textContent = 'Alta de fiestas';
 }
 
 // Esto es para rellenar el formulario con los datos del registro a editar
@@ -305,7 +314,7 @@ function startEdit(f) {
 
     q('fecha').value = isNaN(d.getTime())
       ? ''
-      : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      : d.toISOString().slice(0, 10);
 
   } else {
     q('fecha').value = '';
@@ -313,13 +322,12 @@ function startEdit(f) {
 
   q('descripcion').value = f.descripcion || '';
 
-  const label = document.querySelector('#upload-button label');
-  if (label) label.textContent = 'ACTUALIZAR';
+  q('upload-button').textContent = 'Actualizar';
 
   q('cancel-edit').style.display = 'inline-block';
 
-  const title = document.querySelector('.title');
-  if (title) title.textContent = 'EDIT FESTA';
+  const title = document.querySelector('#main_content h1');
+  if (title) title.textContent = 'Editar fiesta';
 
   q('nombre').focus();
 

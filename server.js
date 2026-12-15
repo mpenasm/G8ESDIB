@@ -6,7 +6,7 @@ import cors from 'cors';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import { MongoClient, ObjectId } from 'mongodb';
-import { BlobServiceClient } from '@azure/storage-blob';
+import { BlobServiceClient, BlobSASPermissions } from '@azure/storage-blob';
 import multer from 'multer';
 import crypto from 'crypto';
 
@@ -14,41 +14,40 @@ import crypto from 'crypto';
 dotenv.config();
 
 // Configuraciones de entorno
-const {
-  MONGODB_URI,
-  MONGODB_DB,
-  port = process.env.PORT || 4000,
-  AZURE_STORAGE_CONNECTION_STRING,
-  AZURE_BLOB_CONTAINER,
-  AZURE_STORAGE_ACCOUNT,
-  AZURE_SAS_TOKEN
-} = process.env;
+// (se aceptan también los nombres que usa el .env del proyecto)
+const env = process.env;
+const port = env.PORT || 4000;
+const MONGODB_URI = env.MONGODB_URI || env.MONGO_URI;
+const MONGODB_DB = env.MONGODB_DB || env.MONGO_DB;
+const AZURE_STORAGE_CONNECTION_STRING = env.AZURE_STORAGE_CONNECTION_STRING;
+const AZURE_BLOB_CONTAINER = env.AZURE_BLOB_CONTAINER || env.AZURE_BLOLB_CONTAINER;
 
 // Verificar si falta algo crítico
-if (
-  !MONGODB_URI ||
-  !MONGODB_DB ||
-  !AZURE_STORAGE_CONNECTION_STRING ||
-  !AZURE_BLOB_CONTAINER ||
-  !AZURE_STORAGE_ACCOUNT ||
-  !AZURE_SAS_TOKEN
-) {
-  console.error('Faltan variables de entorno: MONGODB_URI, MONGODB_DB, AZURE...');
+const faltan = Object.entries({
+  MONGODB_URI,
+  MONGODB_DB,
+  AZURE_STORAGE_CONNECTION_STRING,
+  AZURE_BLOB_CONTAINER
+}).filter(([, valor]) => !valor).map(([nombre]) => nombre);
+
+if (faltan.length) {
+  console.error('Faltan variables de entorno:', faltan.join(', '));
   process.exit(1);
 }
 
 // Cliente de Azure Blob
-const blobService = new BlobServiceClient(
-  `https://${AZURE_STORAGE_ACCOUNT}.blob.core.windows.net?${AZURE_SAS_TOKEN}`
-);
+const blobService = BlobServiceClient.fromConnectionString(AZURE_STORAGE_CONNECTION_STRING);
 
 const container = blobService.getContainerClient(AZURE_BLOB_CONTAINER);
 
 const app = express();
 
-// Helper: genera URL pública con SAS incluido
+// Helper: genera una URL temporal (1 hora) de solo lectura para una foto
 function blobUrlWithSas(blobName) {
-  return `https://${AZURE_STORAGE_ACCOUNT}.blob.core.windows.net/${AZURE_BLOB_CONTAINER}/${blobName}?${AZURE_SAS_TOKEN}`;
+  return container.getBlockBlobClient(blobName).generateSasUrl({
+    permissions: BlobSASPermissions.parse('r'),
+    expiresOn: new Date(Date.now() + 60 * 60 * 1000)
+  });
 }
 
 // Middlewares de seguridad y utilidades
@@ -57,17 +56,8 @@ app.use(helmet({
     useDefaults: true,
     directives: {
       "default-src": ["'self'"],
-      "connect-src": [
-        "'self'",
-        "http://127.0.0.1:4000",
-        "https://esdibdemo.azurewebsites.net"
-      ],
-      "img-src": [
-        "'self'",
-        "https:",
-        "data:",
-        "https://esdibstorage.blob.core.windows.net"
-      ],
+      "connect-src": ["'self'"],
+      "img-src": ["'self'", "https:", "data:"],
     }
   }
 }));
@@ -191,6 +181,8 @@ app.get('/api/fiestas', async (req, res) => {
 
 // POST: Crear fiestas + subir imágenes en AZURE
 app.post('/api/fiestas', upload.array('files', 10), async (req, res) => {
+  let nuevoId = null;
+
   try {
     const fiesta = normalizeFiestaPayload(req.body);
 
@@ -208,10 +200,13 @@ app.post('/api/fiestas', upload.array('files', 10), async (req, res) => {
 
     const result = await db.collection('fiestas').insertOne(baseDoc);
     const _id = result.insertedId;
+    nuevoId = _id;
 
     // 2) Sube imágenes bajo carpeta del _id
     const files = Array.isArray(req.files) ? req.files : [];
     const photos = [];
+
+    if (files.length) await container.createIfNotExists();
 
     for (const f of files) {
       const ext = extFromMime(f.mimetype);
@@ -252,6 +247,11 @@ app.post('/api/fiestas', upload.array('files', 10), async (req, res) => {
 
   } catch (err) {
     console.error('POST /api/fiestas error:', err);
+
+    // Si falla la subida de fotos, no dejamos la fiesta a medias
+    if (nuevoId) {
+      await db.collection('fiestas').deleteOne({ _id: nuevoId }).catch(console.error);
+    }
 
     res.status(400).json({
       error: err.message || 'Error al crear fiesta'
@@ -373,10 +373,10 @@ app.get('/api/fiestas/:id/photos', async (req, res) => {
       });
     }
 
-    const out = (fiesta.photos || []).map(p => ({
+    const out = await Promise.all((fiesta.photos || []).map(async p => ({
       ...p,
-      url: blobUrlWithSas(p.blobName)
-    }));
+      url: await blobUrlWithSas(p.blobName)
+    })));
 
     res.json(out);
 
@@ -385,6 +385,14 @@ app.get('/api/fiestas/:id/photos', async (req, res) => {
       error: e.message || 'Error al obtener fotos'
     });
   }
+});
+
+// Errores de los middlewares (p. ej. fotos no válidas o demasiado grandes)
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+
+  console.error('Error en la petición:', err);
+  res.status(400).json({ error: err.message || 'Petición no válida' });
 });
 
 // ARRANQUE
