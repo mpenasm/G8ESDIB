@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="bkcnd.css" />
+  <title>Fiestas</title>
+
+  <style>
+    .fiesta-item {
+      margin-bottom: 14px;
+    }
+
+    .fiesta-header {
+      margin-bottom: 6px;
+    }
+
+    .fiesta-photos {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 6px 0 0 0;
+      padding: 0;
+    }
+
+    .fiesta-photos img {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+
+    .fiesta-actions button {
+      margin-left: 8px;
+    }
+
+    .muted {
+      color: #666;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="main_content">
+    <div class="header">
+      <div class="header_contenido">
+
+        <div class="logo">
+          <span class="logo_header">
+            <a class="link_logo_header" href="" target="_blank">
+              <img src="">
+            </a>
+          </span>
+        </div>
+
+        <div class="nav_container">
+          <span class="nav_item">ALTA FESTA</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="main_container" id="main_content">
+
+    <div class="title">UPLOAD FESTA</div>
+
+    <div class="formulario">
+
+      <form id="alta_fiesta">
+
+        <div class="input_container">
+          <label>Nombre</label>
+          <input
+            type="text"
+            name="nombre"
+            id="nombre"
+            placeholder="Firó"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="input_container">
+          <label>Tipo de fiesta</label>
+
+          <select name="tipo_fiesta" id="tipo_fiesta">
+            <option value="Patronal">Patronal</option>
+            <option value="Religiosa">Religiosa</option>
+            <option value="Gastronómica">Gastronómica</option>
+            <option value="Histórica">Histórica</option>
+            <option value="Taurina">Taurina</option>
+            <option value="Carnaval">Carnaval</option>
+          </select>
+        </div>
+
+        <div class="input_container">
+          <label>Localización</label>
+          <input
+            type="text"
+            name="localizacion"
+            id="localizacion"
+            placeholder="Sóller"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="input_container">
+          <label>Fecha</label>
+          <input
+            type="date"
+            name="fecha"
+            id="fecha"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="input_container">
+          <label>Tradición</label>
+          <textarea
+            cols="22"
+            rows="3"
+            name="descripcion"
+            id="descripcion"
+            placeholder="..."
+            autocomplete="off"
+          ></textarea>
+        </div>
+
+        <div class="input_container">
+          <label>Fotos</label>
+          <input
+            type="file"
+            name="fotos"
+            id="fotos"
+            placeholder="pictures..."
+            multiple
+          >
+        </div>
+
+        <div class="input_container_button">
+
+          <button id="upload-button" type="submit">
+            <label>SUBIR</label>
+          </button>
+
+          <button
+            id="cancel-edit"
+            type="button"
+            style="display:none; margin-left:8px;"
+          >
+            Cancelar edición
+          </button>
+
+        </div>
+
+      </form>
+
+      <h2>Lista de fiestas</h2>
+
+      <ul id="fiestas-list"></ul>
+
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+
+</body>
+</html>

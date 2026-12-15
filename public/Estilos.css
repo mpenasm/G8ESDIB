@@ -1,0 +1,329 @@
+/* Base y tipografía */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f8f6ed;
+    color: #275c35;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: #275c35;
+}
+
+a:hover, a:focus {
+    color: #b92318;
+}
+
+h1, h2 {
+    font-family: 'Fraunces', serif;
+    line-height: 1.15;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin: 0 0 1rem;
+}
+
+h2 {
+    font-size: 2rem;
+    margin: 0 0 1.25rem;
+}
+
+p {
+    margin: 0 0 1.25rem;
+}
+
+/* Cabecera */
+header {
+    border-bottom: 1px solid #d5ddcf;
+}
+
+.cabecera {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+}
+
+.img-header {
+    width: 150px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+}
+
+nav a {
+    display: inline-block;
+    padding: 0.5rem 0;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+nav a:hover, nav a:focus {
+    text-decoration: underline;
+}
+
+/* Presentación de la fiesta */
+main {
+    padding: 2.5rem 0 4rem;
+}
+
+.ruta, .nota {
+    font-size: 0.875rem;
+}
+
+.ruta {
+    margin-bottom: 1rem;
+}
+
+.subtitulo {
+    margin-bottom: 2rem;
+}
+
+.presentacion {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.foto_festa {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.imagen-festa .nota {
+    margin: 0.75rem 0 0;
+}
+
+.ficha {
+    padding: 1.5rem;
+    background-color: #edf0e7;
+    border: 1px solid #d5ddcf;
+    border-radius: 12px;
+}
+
+.ficha h2 {
+    font-size: 1.75rem;
+}
+
+.etiqueta {
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.botones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.boton {
+    display: inline-block;
+    padding: 0.875rem 1.25rem;
+    border: 1px solid #275c35;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+    text-decoration: none;
+    color: white;
+}
+
+.rojo {
+    background-color: #b92318;
+    border-color: #b92318;
+}
+
+.verde {
+    background-color: #275c35;
+}
+
+.boton:hover, .boton:focus {
+    background-color: #183c23;
+    border-color: #183c23;
+    color: white;
+    text-decoration: underline;
+}
+
+/* Texto y secciones */
+.informacion {
+    max-width: 800px;
+}
+
+section {
+    padding-top: 3rem;
+}
+
+.aviso {
+    padding: 1.5rem;
+    border-left: 4px solid #b92318;
+    background-color: white;
+}
+
+.aviso p:last-child {
+    margin-bottom: 0;
+}
+
+/* Filtros */
+.filtros {
+    padding: 1.5rem;
+    background-color: #e4ebdc;
+    border: 1px solid #d5ddcf;
+    border-radius: 12px;
+}
+
+.campo {
+    margin-bottom: 1.25rem;
+}
+
+.campo:last-child {
+    margin-bottom: 0;
+}
+
+.filtros label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.filtros input,
+.filtros select,
+.ordenar select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #275c35;
+    border-radius: 6px;
+    background-color: white;
+    color: #275c35;
+    font: inherit;
+}
+
+.buscador {
+    position: relative;
+}
+
+.buscador svg {
+    position: absolute;
+    left: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.buscador input {
+    padding-left: 2.75rem;  /* hueco para la lupa */
+}
+
+
+/* Pie de página */
+footer {
+    padding: 3rem 0;
+    background-color: #275c35;
+    color: white;
+}
+
+.pie {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.img-footer {
+    width: 150px;
+    margin-bottom: 1.5rem;
+    border-radius: 6px;
+}
+
+.footer-columna {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+footer h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+footer p, footer a {
+    font-size: 0.875rem;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover, footer a:focus {
+    color: white;
+    text-decoration: underline;
+}
+
+.footer-contenedor{
+    flex-direction: flex-end;
+}
+
+/* A partir de 768 px, imagen y ficha comparten una fila. */
+@media (min-width: 48rem) {
+    h1 {
+        font-size: 3.5rem;
+    }
+
+    .presentacion {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 2rem;
+    }
+
+    .imagen-festa {
+        flex: 2 1 0;
+    }
+
+    .ficha {
+        flex: 1 1 0;
+    }
+
+    .pie {
+        flex-direction: row;
+    }
+
+    .footer-presentacion {
+        flex: 2 1 0;
+    }
+
+    .footer-columna {
+        flex: 1 1 0;
+    }
+}
+
+@media (min-width: 64rem) {
+    .cabecera {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    main {
+        padding-top: 3.5rem;
+    }
+}

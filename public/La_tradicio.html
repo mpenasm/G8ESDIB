@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Estilos.css">
+    <title>La tradició</title>
+</head>
+<body class="inici">
+    <header>
+        <div class="cabecera contenedor">
+            <a href="#inici"><img class="img-header" src="imagenes/Safesta_letras.png" alt="Sa Festa" width="528" height="108"></a>
+            <nav>
+                <a href="#tradicio">La tradició</a>
+                <a href="#programa">Programa</a>
+                <a href="#ubicacion">Ubicació</a>
+                <a href="Sobre_safesta.html">Sobre Sa Festa</a>
+            </nav>
+        </div>
+    </header>
+    <main class="contenedor">
+        <div class="informacion">
+            <h1>Festes de Mallorca</h1>
+
+                <p>Cerca per nom, poble, tipus o data. Les dates confirmades i els períodes habituals sempre es distingeixen.</p>
+        </div>
+        <!-- FILTROS -->
+        <div class="listado">
+            <form class="filtros" role="search">
+                <div class="campo">
+                    <label for="cerca">Cerca</label>
+                        <div class="buscador">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="m20 20-4-4"/>
+                            </svg>
+                            <input type="search" id="cerca" name="cerca" placeholder="Cerca una festa o un poble">
+                        </div>
+                </div>
+
+                <div class="campo">
+                    <label for="municipi">Municipi</label>
+                        <select id="municipi" name="municipi">
+                            <option value="">Tots els municipis</option>
+                            <option value="arta">Artà</option>
+                            <option value="palma">Palma</option>
+                            <option value="sa-pobla">sa Pobla</option>
+                        </select>
+                </div>
+
+                <div class="campo">
+                    <label for="quan">Quan</label>
+                        <select id="quan" name="quan">
+                            <option value="">Qualsevol data</option>
+                            <option value="aquest-mes">Aquest mes</option>
+                            <option value="proxim-mes">El mes que ve</option>
+                        </select>
+                    </div>
+                </form>
+        
+        <!-- RESULTADOS -->
+        <section class="resultados" aria-label="Llistat de festes">
+            <div class="resultados-cabecera">
+                <p class="total">14 festes</p>
+
+                    <div class="ordenar">
+                        <label for="ordre">Ordena per</label>
+                            <select id="ordre" name="ordre">
+                                <option value="properes">Properes primer</option>
+                                <option value="nom">Nom (A-Z)</option>
+                            </select>
+                    </div>
+            </div>
+
+    </main>
+    <footer id="projecte">
+        <div class="pie contenedor">
+            <div class="footer-presentacion">
+                <img class="img-footer" src="imagenes/Safesta_siurell.png" alt="Sa Festa, festes i tradicions de Mallorca" width="1100" height="763">
+                <p>Sa Festa reuneix en un sol lloc les festes, les fires i les tradicions dels pobles de Mallorca. És un projecte independent: no és l’agenda oficial de cap institució.</p>
+            </div>
+            <div class="footer-columna">
+                <h2>En aquesta fitxa</h2>
+                <a href="#tradicio">La tradició</a>
+                <a href="#programa">Programa de 2027</a>
+                <a href="#ubicacion">Ubicació</a>
+                <a href="#inici">Torna a dalt</a>
+            </div>
+            <!-- PENDIENTE -->
+        </div>
+    </footer>
+</body>
+</html>
