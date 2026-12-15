@@ -1,92 +1,57 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <link rel="stylesheet" href="bkcnd.css" />
-  <title>Fiestas</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alta de fiestas · Sa Festa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Estilos.css">
 
+  <!-- Solo para los elementos que genera app.js en la lista -->
   <style>
-    .fiesta-item {
-      margin-bottom: 14px;
-    }
-
-    .fiesta-header {
-      margin-bottom: 6px;
-    }
-
-    .fiesta-photos {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 6px 0 0 0;
-      padding: 0;
-    }
-
-    .fiesta-photos img {
-      width: 96px;
-      height: 96px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid #ddd;
-    }
-
-    .fiesta-actions button {
-      margin-left: 8px;
-    }
-
-    .muted {
-      color: #666;
-      font-size: 0.9em;
-    }
+    #fiestas-list { list-style: none; margin: 0; padding: 0; }
+    .fiesta-item { margin-bottom: 1.5rem; }
+    .fiesta-photos { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0.5rem 0 0; }
+    .fiesta-photos img { width: 96px; height: 96px; object-fit: cover; border-radius: 6px; }
+    .fiesta-actions button { margin-left: 0.5rem; }
   </style>
 </head>
 
 <body>
 
-  <div class="main_content">
-    <div class="header">
-      <div class="header_contenido">
-
-        <div class="logo">
-          <span class="logo_header">
-            <a class="link_logo_header" href="" target="_blank">
-              <img src="">
-            </a>
-          </span>
-        </div>
-
-        <div class="nav_container">
-          <span class="nav_item">ALTA FESTA</span>
-        </div>
-
+  <header>
+      <div class="contenedor cabecera">
+          <a href="#"><img class="img-header" src="imagenes/Safesta_letras.png" alt="Sa Festa"></a>
+          <nav aria-label="Navegació principal">
+              <a href="index.html">Inici</a>
+              <a href="#">Festes</a>
+              <a href="#">Calendari</a>
+              <a href="#">Mapa</a>
+              <a href="Sobre_safesta.html">Sobre Sa Festa</a>
+              <a href="Contacte.html">Contacte</a>
+          </nav>
       </div>
-    </div>
-  </div>
+  </header>
 
-  <div class="main_container" id="main_content">
+  <main class="contenedor" id="main_content">
 
-    <div class="title">UPLOAD FESTA</div>
+    <p class="ruta">Administración</p>
+    <h1>Alta de fiestas</h1>
+    <p class="subtitulo">Añade una nueva fiesta o tradición de Mallorca, con su fecha, localización y fotos.</p>
 
-    <div class="formulario">
+    <div class="informacion">
 
-      <form id="alta_fiesta">
+      <form id="alta_fiesta" class="filtros">
 
-        <div class="input_container">
-          <label>Nombre</label>
-          <input
-            type="text"
-            name="nombre"
-            id="nombre"
-            placeholder="Firó"
-            autocomplete="off"
-          >
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" name="nombre" id="nombre" placeholder="Firó" autocomplete="off">
         </div>
 
-        <div class="input_container">
-          <label>Tipo de fiesta</label>
-
+        <div class="campo">
+          <label for="tipo_fiesta">Tipo de fiesta</label>
           <select name="tipo_fiesta" id="tipo_fiesta">
             <option value="Patronal">Patronal</option>
             <option value="Religiosa">Religiosa</option>
@@ -97,74 +62,61 @@
           </select>
         </div>
 
-        <div class="input_container">
-          <label>Localización</label>
-          <input
-            type="text"
-            name="localizacion"
-            id="localizacion"
-            placeholder="Sóller"
-            autocomplete="off"
-          >
+        <div class="campo">
+          <label for="localizacion">Localización</label>
+          <input type="text" name="localizacion" id="localizacion" placeholder="Sóller" autocomplete="off">
         </div>
 
-        <div class="input_container">
-          <label>Fecha</label>
-          <input
-            type="date"
-            name="fecha"
-            id="fecha"
-            autocomplete="off"
-          >
+        <div class="campo">
+          <label for="fecha">Fecha</label>
+          <input type="date" name="fecha" id="fecha" autocomplete="off">
         </div>
 
-        <div class="input_container">
-          <label>Tradición</label>
-          <textarea
-            cols="22"
-            rows="3"
-            name="descripcion"
-            id="descripcion"
-            placeholder="..."
-            autocomplete="off"
-          ></textarea>
+        <div class="campo">
+          <label for="descripcion">Tradición</label>
+          <textarea name="descripcion" id="descripcion" rows="3" placeholder="..." autocomplete="off"></textarea>
         </div>
 
-        <div class="input_container">
-          <label>Fotos</label>
-          <input
-            type="file"
-            name="fotos"
-            id="fotos"
-            placeholder="pictures..."
-            multiple
-          >
+        <div class="campo">
+          <label for="fotos">Fotos</label>
+          <input type="file" name="fotos" id="fotos" multiple>
         </div>
 
-        <div class="input_container_button">
-
-          <button id="upload-button" type="submit">
-            <label>SUBIR</label>
-          </button>
-
-          <button
-            id="cancel-edit"
-            type="button"
-            style="display:none; margin-left:8px;"
-          >
-            Cancelar edición
-          </button>
-
+        <div class="campo botones">
+          <button class="boton rojo" id="upload-button" type="submit">Subir</button>
+          <button class="boton verde" id="cancel-edit" type="button" style="display:none;">Cancelar edición</button>
         </div>
 
       </form>
 
-      <h2>Lista de fiestas</h2>
-
-      <ul id="fiestas-list"></ul>
+      <section>
+        <h2>Lista de fiestas</h2>
+        <ul id="fiestas-list"></ul>
+      </section>
 
     </div>
-  </div>
+  </main>
+
+  <footer>
+    <div class="contenedor pie">
+      <div class="footer-presentacion">
+        <img class="img-footer" src="imagenes/Safesta_letras.png" alt="Sa Festa">
+        <p>Sa Festa reúne en un solo lugar las fiestas, las ferias y las tradiciones de los pueblos de Mallorca.</p>
+      </div>
+      <div class="footer-columna">
+        <h2>Explora</h2>
+        <a href="index.html">Inici</a>
+        <a href="#">Festes</a>
+        <a href="#">Calendari</a>
+        <a href="#">Mapa</a>
+      </div>
+      <div class="footer-columna">
+        <h2>El proyecto</h2>
+        <a href="#">Sobre Sa Festa</a>
+        <a href="contacte.html">Contacte</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="app.js" defer></script>
 
