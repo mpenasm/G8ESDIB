@@ -87,62 +87,288 @@ p {
 }
 
 /* ==========================================================================
-   Cabecera y navegación
+   Cabecera y navegación (estilo Figma Sa Festa)
    ========================================================================== */
 header {
     position: sticky;
     top: 0;
     z-index: 40;
-    background-color: rgba(248, 246, 237, 0.94);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--vora);
+    background-color: #ffffff;
+    border-bottom: 1px solid #e6eadf;
 }
 
 .cabecera {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
-    padding: 1rem 0;
+    gap: 0.85rem;
+    padding: 0.9rem 0;
 }
 
 .img-header {
-    width: 142px;
+    width: 126px;
 }
 
 nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem 0.75rem;
+    gap: 0.35rem 1.25rem;
 }
 
 nav a {
+    position: relative;
     display: inline-block;
-    padding: 0.45rem 0.75rem;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 0.95rem;
+    padding: 0.4rem 0.15rem;
+    font-weight: 500;
+    font-size: 0.94rem;
     text-decoration: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    color: var(--verd);
+    transition: color 0.15s ease;
 }
 
 nav a:hover,
 nav a:focus-visible {
-    background-color: var(--superficie-suau);
     color: var(--vermell);
-    text-decoration: none;
 }
 
 nav a.actiu {
+    font-weight: 700;
+    color: var(--verd);
+}
+
+nav a.actiu::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: #d63227;
+}
+
+nav a.nav-admin {
+    padding: 0.45rem 0.95rem;
+    border: 1.5px solid var(--verd);
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+nav a.nav-admin:hover,
+nav a.nav-admin.actiu {
     background-color: var(--verd);
     color: #ffffff;
 }
 
-nav a.nav-admin {
-    border: 1px solid var(--vora);
-    background-color: var(--superficie);
-    font-size: 0.875rem;
+nav a.nav-admin.actiu::after {
+    display: none;
+}
+
+/* ==========================================================================
+   Hero verde Figma (full-bleed en portada)
+   ========================================================================== */
+.hero-banda {
+    background-color: #275c35;
+    color: #ffffff;
+    padding: 3rem 0 3.75rem;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.eyebrow-siurell {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin: 0 0 1.15rem;
+}
+
+.pincellades {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+}
+
+.pincellada-r {
+    display: inline-block;
+    width: 11px;
+    height: 4px;
+    border-radius: 99px;
+    background-color: #e03a2d;
+    transform: rotate(-28deg);
+}
+
+.pincellada-v {
+    display: inline-block;
+    width: 11px;
+    height: 4px;
+    border-radius: 99px;
+    background-color: #79a684;
+    transform: rotate(-28deg);
+}
+
+.pincellada-v-fosc {
+    background-color: #275c35;
+}
+
+.hero-banda h1 {
+    color: #ffffff;
+    font-size: clamp(2.25rem, 4.6vw, 3.55rem);
+    line-height: 1.14;
+    margin: 0 0 1.25rem;
+}
+
+.destacat-vermell {
+    display: inline-block;
+    background-color: #d63227;
+    color: #ffffff;
+    font-style: italic;
+    font-weight: 600;
+    padding: 0.04em 0.3em 0.1em;
+    border-radius: 3px;
+}
+
+.hero-sub {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.05rem;
+    max-width: 52ch;
+    margin: 0 0 1.75rem;
+}
+
+.hero-cerca {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 0.42rem 0.45rem 0.42rem 0.95rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    max-width: 540px;
+    margin-bottom: 1.15rem;
+}
+
+.hero-cerca svg {
+    color: #5c7563;
+    flex-shrink: 0;
+}
+
+.hero-cerca input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 0.96rem;
+    color: var(--verd);
+    padding: 0.45rem 0.25rem;
+}
+
+.hero-cerca input::placeholder {
+    color: #6b8071;
+}
+
+.hero-cerca .boton {
+    padding: 0.65rem 1.35rem;
+    border-radius: 7px;
+    background-color: #c82b20;
+    border-color: #c82b20;
+    flex-shrink: 0;
+}
+
+.hero-cerca .boton:hover {
+    background-color: #a62118;
+    border-color: #a62118;
+}
+
+.hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.48rem 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.06);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-pill:hover,
+.hero-pill:focus-visible {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.hero-foto-wrap {
+    max-width: 440px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.hero-foto-marc {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 8px 8px 0 #d63227;
+}
+
+.hero-foto-marc img {
+    width: 100%;
+    aspect-ratio: 4 / 4.3;
+    object-fit: cover;
+}
+
+.hero-foto-peu {
+    margin: 0.95rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.eyebrow-seccio {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--verd-text-suau);
+    margin: 0 0 0.4rem;
+}
+
+@media (min-width: 56rem) {
+    .hero-banda {
+        padding: 4rem 0 4.5rem;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1.25fr 0.9fr;
+        gap: 3.5rem;
+    }
+
+    .hero-foto-wrap {
+        margin: 0 0 0 auto;
+    }
 }
 
 /* ==========================================================================
