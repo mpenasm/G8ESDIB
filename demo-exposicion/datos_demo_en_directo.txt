@@ -1,0 +1,23 @@
+=== FIESTA #14 PARA SUBIR EN DIRECTO EN LA EXPOSICIÓN ===
+URL del formulario: https://safestademo-a7bxc5gfa3gwbqfy.austriaeast-01.azurewebsites.net/backend.html
+
+Nombre:
+Cant de la Sibil·la a la Seu
+
+Tipo de fiesta:
+Tradicions religioses i culturals
+
+Localización:
+Palma · La Seu de Mallorca
+
+Fecha:
+2026-12-24
+
+Tradición:
+Cant tradicional de les Matines de Nadal. La Seu és un dels llocs de Mallorca on es pot escoltar. Font: Catedral de Mallorca. Foto: Joan Gené (CC BY-SA 4.0).
+
+Foto (en esta misma carpeta):
+C:\Users\asaon\Documents\FP\11_Proyectos\ESDIB-SJO\Demo_Exposicion\14_cant-sibilla-seu.jpg
+
+=== QUÉ PASARÁ AL PULSAR "SUBIR" ===
+Como la fecha (24/12/2026) es la más próxima a hoy (16/12/2026), en cuanto recargues index.html aparecerá LA PRIMERA DE TODAS en "Festes destacades" (arriba a la izquierda), y en Festes.html subirá el contador de 13 a 14 resultados.
