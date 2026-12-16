@@ -68,95 +68,27 @@
 
 <main class="contenedor">
 
-    <!-- Festes destacades -->
-    <section style="padding-top: 1rem;">
+    <!-- Festes destacades (dinàmiques des de /api/fiestas) -->
+    <section id="seccio-destacades" style="padding-top: 1rem;">
         <p class="eyebrow-seccio">
             <span class="pincellades" aria-hidden="true"><span class="pincellada-r"></span><span class="pincellada-v pincellada-v-fosc"></span></span>
-            Aquest mes · Desembre de 2026
+            <span id="eyebrow-mes-text">Aquest mes · Desembre de 2026</span>
         </p>
         <div class="seccio-capcalera">
             <h2>Festes destacades</h2>
             <a class="enllac-mes" href="Festes.html">Veure totes les festes →</a>
         </div>
-        <div class="grid-cards">
-            <article class="card-festa">
-                <img class="card-festa-img" src="https://sa-festa.vercel.app/fotos/es-firo-soller.jpg" alt="Es Firó de Sóller" loading="lazy">
-                <div class="card-festa-body">
-                    <p class="card-festa-meta">Festes populars · Sóller</p>
-                    <h2>Es Firó</h2>
-                    <p class="card-festa-linia">Dilluns posterior al segon diumenge de maig</p>
-                    <span class="badge badge-vora">Període habitual</span>
-                    <p class="card-festa-meta">Sóller i Port de Sóller</p>
-                    <a class="card-festa-link" href="Festes.html?cerca=Fir">Veure la festa →</a>
-                </div>
-            </article>
-
-            <article class="card-festa">
-                <img class="card-festa-img" src="https://sa-festa.vercel.app/fotos/sant-antoni-sa-pobla.jpg" alt="Sant Antoni a sa Pobla" loading="lazy">
-                <div class="card-festa-body">
-                    <p class="card-festa-meta">Foguerons i dimonis · sa Pobla</p>
-                    <h2>Sant Antoni a sa Pobla</h2>
-                    <p class="card-festa-linia">16 i 17 de gener</p>
-                    <span class="badge badge-vora">Període habitual</span>
-                    <p class="card-festa-meta">sa Pobla</p>
-                    <a class="card-festa-link" href="Festes.html?cerca=Pobla">Veure la festa →</a>
-                </div>
-            </article>
-
-            <article class="card-festa">
-                <img class="card-festa-img" src="https://sa-festa.vercel.app/fotos/cant-de-la-sibilla.jpg" alt="Cant de la Sibil·la a la catedral de Mallorca" loading="lazy">
-                <div class="card-festa-body">
-                    <p class="card-festa-meta">Tradicions religioses i culturals · Palma</p>
-                    <h2>Cant de la Sibil·la</h2>
-                    <p class="card-festa-linia">Nit del 24 de desembre</p>
-                    <span class="badge badge-vora">Període habitual</span>
-                    <p class="card-festa-meta">Esglésies de tot Mallorca</p>
-                    <a class="card-festa-link" href="Festes.html?cerca=Sibil">Veure la festa →</a>
-                </div>
-            </article>
-        </div>
+        <p id="estat-destacades" class="nota" aria-live="polite">Carregant festes des de la base de dades…</p>
+        <div id="grid-destacades" class="grid-cards"></div>
     </section>
 
-    <!-- Properes festes -->
-    <section>
+    <!-- Properes festes (apareix automàticament quan hi ha més de 3 festes a la BD) -->
+    <section id="seccio-properes" hidden>
         <div class="seccio-capcalera">
             <h2>Properes tradicions</h2>
             <a class="enllac-mes" href="Festes.html">Explorar catàleg complet →</a>
         </div>
-        <div class="grid-cards">
-            <article class="card-festa">
-                <img class="card-festa-img" src="https://sa-festa.vercel.app/fotos/sant-antoni-arta.jpg" alt="Sant Antoni a Artà" loading="lazy">
-                <div class="card-festa-body">
-                    <p class="card-festa-meta">Foguerons i dimonis · Artà</p>
-                    <h2>Sant Antoni a Artà</h2>
-                    <p class="card-festa-linia">16 de gener i matí del 17</p>
-                    <span class="badge badge-vora">Període habitual</span>
-                    <a class="card-festa-link" href="Sant_antoni_arta.html">Veure la festa →</a>
-                </div>
-            </article>
-
-            <article class="card-festa">
-                <img class="card-festa-img" src="imagenes/sant_sebastia_palma.jpg" alt="Drac de na Coca de Sant Sebastià" loading="lazy">
-                <div class="card-festa-body">
-                    <p class="card-festa-meta">Foguerons i dimonis · Palma</p>
-                    <h2>Sant Sebastià</h2>
-                    <p class="card-festa-linia">Revetla del 19 de gener i festa del 20</p>
-                    <span class="badge badge-vora">Període habitual</span>
-                    <a class="card-festa-link" href="Sant_sebastia_palma.html">Veure la festa →</a>
-                </div>
-            </article>
-
-            <article class="card-festa">
-                <img class="card-festa-img" src="https://sa-festa.vercel.app/fotos/fira-del-fang.jpg" alt="Fira del Fang a Marratxí" loading="lazy">
-                <div class="card-festa-body">
-                    <p class="card-festa-meta">Fires i mercats · Marratxí</p>
-                    <h2>Fira del Fang</h2>
-                    <p class="card-festa-linia">Habitualment al març</p>
-                    <span class="badge badge-vora">Període habitual</span>
-                    <a class="card-festa-link" href="Festes.html?cerca=Fang">Veure la festa →</a>
-                </div>
-            </article>
-        </div>
+        <div id="grid-properes" class="grid-cards"></div>
     </section>
 
     <!-- Descobreix per tipus -->
@@ -252,5 +184,6 @@
     </div>
 </footer>
 
+<script src="index.js" defer></script>
 </body>
 </html>
