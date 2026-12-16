@@ -3,17 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Festes de Mallorca | Sa Festa</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <title>Festes | Sa Festa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Estilos.css">
-    <!-- Solo para los elementos que genera festes.js -->
     <style>
         [hidden] { display: none !important; }
-        .festes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
-        .festes-grid .foto_festa { aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1rem; }
-        .festes-grid h2 { font-size: 1.5rem; }
-        .filtres-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
-        .filtres-fila .campo { margin-bottom: 0; }
         .descripcio { white-space: pre-line; }
     </style>
 </head>
@@ -21,31 +17,35 @@
     <header>
         <div class="contenedor cabecera">
             <a href="index.html"><img class="img-header" src="imagenes/Safesta_letras.png" alt="Sa Festa"></a>
-        <nav aria-label="Navegació principal">
-            <a href="index.html">Inici</a>
-            <a href="Festes.html" class="actiu" aria-current="page">Festes</a>
-            <a href="Sobre_safesta.html">Sobre Sa Festa</a>
-            <a href="Contacte.html">Contacte</a>
-            <a href="backend.html" class="nav-admin">Gestió</a>
-        </nav>
+            <nav aria-label="Navegació principal">
+                <a href="index.html">Inici</a>
+                <a href="Festes.html" class="actiu" aria-current="page">Festes</a>
+                <a href="Sobre_safesta.html">Sobre Sa Festa</a>
+                <a href="Contacte.html">Contacte</a>
+                <a href="backend.html" class="nav-admin">Gestió</a>
+            </nav>
         </div>
     </header>
 
     <main class="contenedor">
-        <!-- LISTADO: Festes.html -->
+        <!-- LISTADO: Festes.html (diseño exacto Figma Festes · Web) -->
         <div id="vista-llistat" hidden>
-            <h1>Festes de Mallorca</h1>
-            <p class="subtitulo">Cerca per nom o poble i filtra per tipus de festa.</p>
+            <p class="ruta"><a href="index.html">Inici</a> &rsaquo; Festes</p>
+            <h1>Festes</h1>
+            <p class="subtitulo">Festes, fires i tradicions dels pobles de Mallorca carregades en temps real des de MongoDB.</p>
 
-            <form class="filtros filtres-fila" id="filtres" role="search">
+            <form class="filtros filtres-barra" id="filtres" role="search">
                 <div class="campo">
                     <label for="cerca">Cerca</label>
-                    <input type="search" id="cerca" name="cerca" placeholder="Cerca una festa o un poble">
+                    <div class="buscador">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" id="cerca" name="cerca" placeholder="Cerca una festa o un poble">
+                    </div>
                 </div>
                 <div class="campo">
-                    <label for="tipus">Tipus</label>
+                    <label for="tipus">Categoria</label>
                     <select id="tipus" name="tipus">
-                        <option value="">Tots els tipus</option>
+                        <option value="">Totes les categories</option>
                     </select>
                 </div>
                 <div class="campo">
@@ -55,59 +55,107 @@
                         <option value="nom">Nom (A-Z)</option>
                     </select>
                 </div>
+                <button type="submit" class="boton rojo">Aplica els filtres</button>
             </form>
 
-            <section aria-label="Llistat de festes">
-                <p class="etiqueta" id="total" role="status"></p>
+            <section style="padding-top: 0;" aria-label="Llistat de festes">
+                <div class="resultats-barra">
+                    <p class="total-txt">Resultats: <span class="total-num" id="total" role="status"></span></p>
+                </div>
                 <div class="festes-grid" id="resultats"></div>
             </section>
         </div>
 
-        <!-- FICHA: Festes.html?id=... -->
+        <!-- FICHA DETALLE: Festes.html?id=... (diseño exacto Figma Detall de festa · Web, sin ediciones) -->
         <div id="vista-detall" hidden>
-            <p class="ruta"><a href="Festes.html">Festes de Mallorca</a><span id="d-ruta"></span></p>
-            <h1 id="d-nom"></h1>
-            <p class="subtitulo" id="d-tipus"></p>
+            <p class="ruta"><a href="Festes.html">&larr; Torna</a> &middot; <a href="index.html">Inici</a> &rsaquo; <a href="Festes.html">Festes</a><span id="d-ruta"></span></p>
 
-            <div class="presentacion">
-                <div class="imagen-festa" id="d-foto"></div>
-                <aside class="ficha">
-                    <h2>La festa, d’un cop d’ull</h2>
-                    <p><strong>Data</strong><br><span id="d-data"></span></p>
-                    <p><strong>Lloc</strong><br><span id="d-lloc"></span></p>
-                    <div class="botones">
+            <div class="detall-hero">
+                <div>
+                    <div class="detall-badges">
+                        <span class="badge" id="d-tipus"></span>
+                        <span class="nota" id="d-poble-top"></span>
+                    </div>
+                    <h1 id="d-nom"></h1>
+
+                    <div class="detall-caixa-data">
+                        <div>
+                            <p class="dada-etiqueta">Data prevista</p>
+                            <p><strong id="d-data"></strong></p>
+                        </div>
+                        <span class="badge badge-vora" id="d-estat-badge">Informació de la festa</span>
+                    </div>
+
+                    <div class="detall-accions">
                         <a class="boton verde" id="d-mapa" target="_blank" rel="noopener">Com arribar-hi</a>
+                        <a class="boton boton-contorn" href="Festes.html">Tornar al llistat</a>
+                    </div>
+                </div>
+
+                <div id="d-foto-wrap">
+                    <div class="detall-foto-marc" id="d-foto"></div>
+                </div>
+            </div>
+
+            <div class="detall-cos">
+                <div>
+                    <section style="padding-top: 0;" id="d-tradicio">
+                        <h2>La tradició</h2>
+                        <p class="descripcio" id="d-descripcio"></p>
+                    </section>
+
+                    <section id="d-galeria">
+                        <h2>Més fotos</h2>
+                        <div class="festes-grid" id="d-fotos"></div>
+                    </section>
+                </div>
+
+                <aside class="detall-dades">
+                    <h2>Dades</h2>
+                    <div class="dada-item">
+                        <span class="dada-etiqueta">Data</span>
+                        <span class="dada-valor" id="d-data-aside"></span>
+                    </div>
+                    <div class="dada-item">
+                        <span class="dada-etiqueta">Lloc</span>
+                        <span class="dada-valor" id="d-lloc"></span>
+                    </div>
+                    <div class="dada-item">
+                        <span class="dada-etiqueta">Categoria</span>
+                        <span class="dada-valor" id="d-tipus-aside"></span>
                     </div>
                 </aside>
             </div>
-
-            <section class="informacion" id="d-tradicio">
-                <h2>La tradició</h2>
-                <p class="descripcio" id="d-descripcio"></p>
-            </section>
-
-            <section id="d-galeria">
-                <h2>Més fotos</h2>
-                <div class="festes-grid" id="d-fotos"></div>
-            </section>
         </div>
 
         <p class="aviso" id="missatge" role="status">Carregant les festes…</p>
     </main>
 
-    <footer id="projecte">
-        <div class="pie contenedor">
-            <div class="footer-presentacion">
-                <img class="img-footer" src="imagenes/Safesta_siurell.png" alt="Sa Festa, festes i tradicions de Mallorca" width="1100" height="763">
-                <p>Sa Festa reuneix en un sol lloc les festes, les fires i les tradicions dels pobles de Mallorca. És un projecte independent: no és l’agenda oficial de cap institució.</p>
+    <footer>
+        <div class="contenedor">
+            <div class="pie">
+                <div class="footer-marca">
+                    <img class="img-footer" src="imagenes/Safesta_siurell.png" alt="Sa Festa · Siurell">
+                    <div class="footer-presentacion">
+                        <h2>Festes, fires i tradicions de Mallorca</h2>
+                        <p>Sa Festa reuneix informació cultural i pràctica que sol estar repartida entre programes, cartells, webs municipals i xarxes. No és una agenda oficial: consulta sempre la font oficial.</p>
+                    </div>
+                </div>
+                <div class="footer-enllacos">
+                    <div class="footer-columna">
+                        <a href="index.html">Inici</a>
+                        <a href="Festes.html">Festes</a>
+                        <a href="Sobre_safesta.html">Sobre Sa Festa</a>
+                    </div>
+                    <div class="footer-columna">
+                        <a href="Contacte.html">Contacte</a>
+                        <a href="backend.html">Gestió (Admin)</a>
+                    </div>
+                </div>
             </div>
-            <div class="footer-columna">
-                <h2>Explora</h2>
-                <a href="index.html">Inici</a>
-                <a href="Festes.html">Festes</a>
-                <a href="Sobre_safesta.html">Sobre Sa Festa</a>
-                <a href="Contacte.html">Contacte</a>
-                <a href="backend.html">Gestió de festes (Admin)</a>
+            <div class="footer-base">
+                <p>Projecte col·laboratiu ESDIB · Sant Josep Obrer (Grup 8)</p>
+                <p>Fotografies amb autoria i llicència lliure</p>
             </div>
         </div>
     </footer>

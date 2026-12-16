@@ -7,11 +7,9 @@ const params = new URLSearchParams(location.search);
 
 let festes = [];
 
-// Quita acentos y mayúsculas para que "arta" encuentre "Artà"
 const normalitza = (s) =>
   String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-// La fecha se guarda a medianoche UTC: se muestra en UTC para que no cambie de día
 function formatData(fecha) {
   if (!fecha) return 'Data per confirmar';
 
@@ -20,7 +18,6 @@ function formatData(fecha) {
   });
 }
 
-// Se usa siempre textContent, nunca innerHTML: el texto viene de un formulario
 function crea(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -28,9 +25,9 @@ function crea(tag, className, text) {
   return node;
 }
 
-function creaFoto(foto, alt) {
-  const img = crea('img', 'foto_festa');
-  img.src = foto.url;
+function creaFoto(foto, alt, cls = 'card-festa-img') {
+  const img = crea('img', cls);
+  img.src = typeof foto === 'string' ? foto : (foto?.url || 'imagenes/imagen_soporte.jpg');
   img.alt = alt;
   img.loading = 'lazy';
   return img;
@@ -41,31 +38,43 @@ function mostraMissatge(text) {
   el('missatge').hidden = !text;
 }
 
-// LISTADO
+// Tarjeta fiel a Figma Festes · Web (foto edge-to-edge + cuerpo blanco)
 function creaTargeta(f) {
-  const card = crea('article', 'ficha');
+  const card = crea('article', 'card-festa');
 
-  if (f.photos?.length) card.append(creaFoto(f.photos[0], f.nombre));
+  if (f.photos?.length) {
+    card.append(creaFoto(f.photos[0], f.nombre, 'card-festa-img'));
+  } else {
+    const fallback = crea('img', 'card-festa-img');
+    fallback.src = 'imagenes/imagen_soporte.jpg';
+    fallback.alt = f.nombre;
+    fallback.loading = 'lazy';
+    card.append(fallback);
+  }
 
-  card.append(
-    crea('span', 'badge', f.tipo_fiesta),
+  const body = crea('div', 'card-festa-body');
+  const metaTxt = [f.tipo_fiesta, f.localizacion].filter(Boolean).join(' · ');
+
+  body.append(
+    crea('p', 'card-festa-meta', metaTxt),
     crea('h2', '', f.nombre),
-    crea('p', 'etiqueta', formatData(f.fecha))
+    crea('p', 'card-festa-linia', formatData(f.fecha)),
+    crea('span', 'badge badge-vora', f.fecha ? 'Data publicada' : 'Període habitual')
   );
 
-  if (f.localizacion) card.append(crea('p', 'nota', f.localizacion));
+  if (f.localizacion) {
+    body.append(crea('p', 'card-festa-meta', f.localizacion));
+  }
 
-  const peu = crea('div', 'ficha-peu');
-  const link = crea('a', 'boton verde', 'Veure la festa →');
+  const link = crea('a', 'card-festa-link', 'Veure la festa →');
   link.href = `Festes.html?id=${encodeURIComponent(f._id)}`;
   link.setAttribute('aria-label', `Veure la festa: ${f.nombre}`);
-  peu.append(link);
-  card.append(peu);
+  body.append(link);
 
+  card.append(body);
   return card;
 }
 
-// Primero las próximas (de más cercana a más lejana), luego las pasadas y al final las que no tienen fecha
 function comparaProperes(a, b) {
   const avui = new Date().toISOString().slice(0, 10);
   const grup = (f) => (!f.fecha ? 2 : f.fecha.slice(0, 10) >= avui ? 0 : 1);
@@ -90,7 +99,7 @@ function pintaLlistat() {
       ? (a, b) => a.nombre.localeCompare(b.nombre, 'ca')
       : comparaProperes);
 
-  el('total').textContent = visibles.length === 1 ? '1 festa' : `${visibles.length} festes`;
+  el('total').textContent = String(visibles.length);
   el('resultats').replaceChildren(...visibles.map(creaTargeta));
 
   mostraMissatge(
@@ -104,7 +113,6 @@ function iniciaLlistat() {
   const tipus = [...new Set(festes.map(f => f.tipo_fiesta))].sort((a, b) => a.localeCompare(b, 'ca'));
   el('tipus').append(...tipus.map(t => new Option(t, t)));
 
-  // Permite llegar con la búsqueda o el tipo desde la portada: Festes.html?cerca=palma&tipus=...
   el('cerca').value = params.get('cerca') || '';
   const tipusParam = params.get('tipus') || '';
   if (tipusParam && tipus.includes(tipusParam)) {
@@ -112,23 +120,32 @@ function iniciaLlistat() {
   }
 
   el('filtres').addEventListener('input', pintaLlistat);
-  el('filtres').addEventListener('submit', (ev) => ev.preventDefault());
+  el('filtres').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    pintaLlistat();
+  });
 
   el('vista-llistat').hidden = false;
   pintaLlistat();
 }
 
-// FICHA
+// FICHA DETALLE (fiel a Figma Detall de festa · Web)
 function pintaDetall(f) {
   if (!f) return mostraMissatge('No hem trobat aquesta festa. Pot ser que s’hagi eliminat.');
 
   document.title = `${f.nombre} | Sa Festa`;
 
-  el('d-ruta').textContent = f.localizacion ? ` / ${f.localizacion}` : '';
+  el('d-ruta').textContent = ` › ${f.nombre}`;
   el('d-nom').textContent = f.nombre;
   el('d-tipus').textContent = f.tipo_fiesta;
-  el('d-data').textContent = formatData(f.fecha);
+  if (el('d-poble-top')) el('d-poble-top').textContent = f.localizacion ? `· ${f.localizacion}` : '';
+
+  const dataFmt = formatData(f.fecha);
+  el('d-data').textContent = dataFmt;
+  if (el('d-data-aside')) el('d-data-aside').textContent = dataFmt;
+  if (el('d-estat-badge')) el('d-estat-badge').textContent = f.fecha ? 'Data confirmada' : 'Data pendent';
   el('d-lloc').textContent = f.localizacion || 'Per confirmar';
+  if (el('d-tipus-aside')) el('d-tipus-aside').textContent = f.tipo_fiesta;
 
   el('d-mapa').hidden = !f.localizacion;
   el('d-mapa').href = 'https://www.google.com/maps/search/?api=1&query=' +
@@ -138,18 +155,23 @@ function pintaDetall(f) {
   el('d-descripcio').textContent = f.descripcion || '';
 
   const [principal, ...altres] = f.photos || [];
-
-  el('d-foto').hidden = !principal;
-  if (principal) el('d-foto').append(creaFoto(principal, f.nombre));
+  el('d-foto').replaceChildren();
+  if (principal) {
+    el('d-foto').append(creaFoto(principal, f.nombre, ''));
+  } else {
+    const fb = crea('img', '');
+    fb.src = 'imagenes/imagen_soporte.jpg';
+    fb.alt = f.nombre;
+    el('d-foto').append(fb);
+  }
 
   el('d-galeria').hidden = !altres.length;
-  el('d-fotos').append(...altres.map((p, i) => creaFoto(p, `${f.nombre}, foto ${i + 2}`)));
+  el('d-fotos').replaceChildren(...altres.map((p, i) => creaFoto(p, `${f.nombre}, foto ${i + 2}`, 'foto_festa')));
 
   el('vista-detall').hidden = false;
   mostraMissatge('');
 }
 
-// ARRANQUE
 async function inicia() {
   try {
     const res = await fetch('/api/fiestas');
@@ -161,7 +183,6 @@ async function inicia() {
   }
 
   const id = params.get('id');
-
   if (id) pintaDetall(festes.find(f => f._id === id));
   else iniciaLlistat();
 }
