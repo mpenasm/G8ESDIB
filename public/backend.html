@@ -3,20 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alta de fiestas · Sa Festa</title>
+  <title>Gestió de festes · Sa Festa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="Estilos.css">
-
-  <!-- Solo para los elementos que genera app.js en la lista -->
-  <style>
-    #fiestas-list { list-style: none; margin: 0; padding: 0; }
-    .fiesta-item { margin-bottom: 1.5rem; }
-    .fiesta-photos { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0.5rem 0 0; }
-    .fiesta-photos img { width: 96px; height: 96px; object-fit: cover; border-radius: 6px; }
-    .fiesta-actions button { margin-left: 0.5rem; }
-  </style>
 </head>
 
 <body>
@@ -36,61 +27,80 @@
 
   <main class="contenedor" id="main_content">
 
-    <p class="ruta">Administración</p>
-    <h1>Alta de fiestas</h1>
-    <p class="subtitulo">Añade una nueva fiesta o tradición de Mallorca, con su fecha, localización y fotos.</p>
+    <div class="admin-capcalera">
+      <div>
+        <p class="ruta"><a href="index.html">Inici</a> › Administració</p>
+        <h1>Gestió de festes</h1>
+        <p class="subtitulo">Afegeix, edita o elimina festes de Mallorca en temps real a MongoDB i Azure Blob Storage.</p>
+      </div>
+      <a class="boton boton-contorn" href="Festes.html">Veure catàleg públic →</a>
+    </div>
 
-    <div class="informacion">
+    <div class="admin-layout">
 
-      <form id="alta_fiesta" class="filtros">
+      <section class="admin-form-card" aria-labelledby="form-heading">
+        <h2 id="form-heading">Alta de festa</h2>
 
-        <div class="campo">
-          <label for="nombre">Nombre</label>
-          <input type="text" name="nombre" id="nombre" placeholder="Firó" autocomplete="off">
+        <form id="alta_fiesta" class="filtros">
+
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" name="nombre" id="nombre" placeholder="Cant de la Sibil·la a la Seu" autocomplete="off">
+          </div>
+
+          <div class="campo">
+            <label for="tipo_fiesta">Tipo de fiesta</label>
+            <select name="tipo_fiesta" id="tipo_fiesta">
+              <option value="Festes populars">Festes populars</option>
+              <option value="Foguerons i dimonis">Foguerons i dimonis</option>
+              <option value="Fires i mercats">Fires i mercats</option>
+              <option value="Música i ball tradicional">Música i ball tradicional</option>
+              <option value="Gastronomia i verema">Gastronomia i verema</option>
+              <option value="Tradicions religioses i culturals">Tradicions religioses i culturals</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="localizacion">Localización</label>
+            <input type="text" name="localizacion" id="localizacion" placeholder="Palma · La Seu de Mallorca" autocomplete="off">
+          </div>
+
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <input type="date" name="fecha" id="fecha" autocomplete="off">
+          </div>
+
+          <div class="campo">
+            <label for="descripcion">Tradición</label>
+            <textarea name="descripcion" id="descripcion" rows="4" placeholder="Descripció de la festa, tradició, font i crèdit de la foto..." autocomplete="off"></textarea>
+          </div>
+
+          <div class="campo">
+            <label for="fotos">Fotos</label>
+            <input type="file" name="fotos" id="fotos" accept="image/png,image/jpeg,image/webp" multiple>
+          </div>
+
+          <div class="campo botones">
+            <button class="boton rojo" id="upload-button" type="submit">Subir fiesta</button>
+            <button class="boton boton-contorn" id="cancel-edit" type="button" style="display:none;">Cancelar edición</button>
+          </div>
+
+        </form>
+      </section>
+
+      <section aria-labelledby="lista-heading">
+        <div class="admin-llista-cap">
+          <div class="admin-llista-titol">
+            <h2 id="lista-heading">Fiestas publicadas</h2>
+            <span class="admin-comptador" id="fiestas-count">0</span>
+          </div>
+          <div class="admin-cerca">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="admin-filtro" placeholder="Filtrar por nombre o pueblo…" aria-label="Filtrar fiestas">
+          </div>
         </div>
 
-        <div class="campo">
-          <label for="tipo_fiesta">Tipo de fiesta</label>
-          <select name="tipo_fiesta" id="tipo_fiesta">
-            <option value="Festes populars">Festes populars</option>
-            <option value="Foguerons i dimonis">Foguerons i dimonis</option>
-            <option value="Fires i mercats">Fires i mercats</option>
-            <option value="Música i ball tradicional">Música i ball tradicional</option>
-            <option value="Gastronomia i verema">Gastronomia i verema</option>
-            <option value="Tradicions religioses i culturals">Tradicions religioses i culturals</option>
-            <option value="Histórica">Histórica</option>
-          </select>
-        </div>
-
-        <div class="campo">
-          <label for="localizacion">Localización</label>
-          <input type="text" name="localizacion" id="localizacion" placeholder="Sóller" autocomplete="off">
-        </div>
-
-        <div class="campo">
-          <label for="fecha">Fecha</label>
-          <input type="date" name="fecha" id="fecha" autocomplete="off">
-        </div>
-
-        <div class="campo">
-          <label for="descripcion">Tradición</label>
-          <textarea name="descripcion" id="descripcion" rows="3" placeholder="..." autocomplete="off"></textarea>
-        </div>
-
-        <div class="campo">
-          <label for="fotos">Fotos</label>
-          <input type="file" name="fotos" id="fotos" multiple>
-        </div>
-
-        <div class="campo botones">
-          <button class="boton rojo" id="upload-button" type="submit">Subir</button>
-          <button class="boton verde" id="cancel-edit" type="button" style="display:none;">Cancelar edición</button>
-        </div>
-
-      </form>
-
-      <section>
-        <h2>Lista de fiestas</h2>
+        <p id="fiestas-empty" class="nota" hidden>No hay fiestas que coincidan con el filtro.</p>
         <ul id="fiestas-list"></ul>
       </section>
 
