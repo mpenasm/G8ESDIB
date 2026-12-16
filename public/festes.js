@@ -48,17 +48,19 @@ function creaTargeta(f) {
   if (f.photos?.length) card.append(creaFoto(f.photos[0], f.nombre));
 
   card.append(
-    crea('p', 'nota', f.tipo_fiesta),
+    crea('span', 'badge', f.tipo_fiesta),
     crea('h2', '', f.nombre),
     crea('p', 'etiqueta', formatData(f.fecha))
   );
 
-  if (f.localizacion) card.append(crea('p', '', f.localizacion));
+  if (f.localizacion) card.append(crea('p', 'nota', f.localizacion));
 
-  const link = crea('a', '', 'Veure la festa →');
+  const peu = crea('div', 'ficha-peu');
+  const link = crea('a', 'boton verde', 'Veure la festa →');
   link.href = `Festes.html?id=${encodeURIComponent(f._id)}`;
   link.setAttribute('aria-label', `Veure la festa: ${f.nombre}`);
-  card.append(link);
+  peu.append(link);
+  card.append(peu);
 
   return card;
 }
@@ -102,8 +104,12 @@ function iniciaLlistat() {
   const tipus = [...new Set(festes.map(f => f.tipo_fiesta))].sort((a, b) => a.localeCompare(b, 'ca'));
   el('tipus').append(...tipus.map(t => new Option(t, t)));
 
-  // Permite llegar con la búsqueda hecha desde la portada: Festes.html?cerca=palma
+  // Permite llegar con la búsqueda o el tipo desde la portada: Festes.html?cerca=palma&tipus=...
   el('cerca').value = params.get('cerca') || '';
+  const tipusParam = params.get('tipus') || '';
+  if (tipusParam && tipus.includes(tipusParam)) {
+    el('tipus').value = tipusParam;
+  }
 
   el('filtres').addEventListener('input', pintaLlistat);
   el('filtres').addEventListener('submit', (ev) => ev.preventDefault());

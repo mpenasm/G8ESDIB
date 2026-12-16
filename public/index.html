@@ -4,23 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sa Festa · Festes i tradicions de Mallorca</title>
+    <meta name="description" content="Troba festes, fires i tradicions dels pobles de Mallorca. Consulta el programa, descobreix com arribar-hi i prepara la teva propera sortida.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Estilos.css">
 </head>
-<body>
+<body id="inici">
 
 <header>
     <div class="contenedor cabecera">
         <a href="index.html"><img class="img-header" src="imagenes/Safesta_letras.png" alt="Sa Festa"></a>
         <nav aria-label="Navegació principal">
-            <a href="index.html">Inici</a>
+            <a href="index.html" class="actiu" aria-current="page">Inici</a>
             <a href="Festes.html">Festes</a>
-            <a href="#">Calendari</a>
-            <a href="#">Mapa</a>
             <a href="Sobre_safesta.html">Sobre Sa Festa</a>
             <a href="Contacte.html">Contacte</a>
+            <a href="backend.html" class="nav-admin">Gestió</a>
         </nav>
     </div>
 </header>
@@ -29,216 +29,181 @@
 
     <p class="ruta">Festes i tradicions de Mallorca</p>
     <h1>Descobreix quina festa hi ha aquest mes</h1>
-    <p class="subtitulo">Troba festes, fires i tradicions dels pobles de Mallorca. Consulta el programa, descobreix com arribar-hi i prepara la teva propera sortida.</p>
+    <p class="subtitulo">Troba festes, fires i tradicions dels pobles de Mallorca. Consulta la tradició, descobreix com arribar-hi i prepara la teva propera sortida.</p>
 
     <div class="presentacion">
         <div class="imagen-festa">
-            <img class="foto_festa" src="imagenes/imagen_soporte.jpg" alt="Gegants ballant davant l'església després de la missa de Sant Agustí">
-            <p class="nota">Els gegants ballen davant l'església després de la missa de Sant Agustí de 2023. Foto: Joan Gené (CC0).</p>
+            <img class="foto_festa" src="https://sa-festa.vercel.app/fotos/sant-agusti-felanitx.jpg" alt="Els gegants ballen davant l'església després de la missa de Sant Agustí de 2023">
+            <p class="nota">Els gegants ballen davant l’església després de la missa de Sant Agustí de 2023. Foto: Joan Gené (CC0).</p>
         </div>
 
-        <div class="ficha">
+        <aside class="ficha">
             <h2>Cerca una festa</h2>
-            <form class="filtros" action="Festes.html" method="get">
-                <div class="campo buscador">
+            <p class="nota">Explora el catàleg dinàmic de festes i pobles de Mallorca.</p>
+            <form class="filtros" action="Festes.html" method="get" role="search">
+                <div class="campo">
                     <label for="cerca">Cerca una festa o un poble</label>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                    <input type="search" id="cerca" name="cerca" placeholder="Cerca una festa o un poble">
+                    <div class="buscador">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" id="cerca" name="cerca" placeholder="Ex. Sóller, Sant Antoni, Firó...">
+                    </div>
                 </div>
                 <div class="botones">
                     <button class="boton rojo" type="submit">Cerca</button>
                 </div>
             </form>
-            <p class="etiqueta">Cerques ràpides</p>
-            <div class="botones">
-                <a class="boton verde" href="#">Avui</a>
-                <a class="boton verde" href="#">Aquest cap de setmana</a>
-                <a class="boton verde" href="#">Aquest mes</a>
+            <p class="etiqueta" style="margin-top: 1.25rem;">Cerques ràpides</p>
+            <div class="botones-fila">
+                <a class="boton boton-suau" href="Festes.html">Totes les festes</a>
+                <a class="boton boton-suau" href="Festes.html?cerca=Soller">Sóller</a>
+                <a class="boton boton-suau" href="Festes.html?cerca=Palma">Palma</a>
+                <a class="boton boton-suau" href="Festes.html?cerca=Sant">Sant Antoni</a>
             </div>
-        </div>
+        </aside>
     </div>
-
-    <!-- Aquest mes a Mallorca -->
-    <section>
-        <h2>Aquest mes a Mallorca</h2>
-        <p class="nota">Desembre de 2026</p>
-        <p>Encara no hi ha cap festa amb data publicada.</p>
-        <h2>Tradicions d'aquesta època</h2>
-        <div class="aviso">
-            <p>Informació orientativa: és el període habitual de cada festa, no una data confirmada.</p>
-        </div>
-        <div class="presentacion">
-            <article class="ficha">
-                <p class="nota">Tradicions religioses i culturals</p>
-                <h2>Cant de la Sibil·la a la Seu</h2>
-                <p class="etiqueta">Nit del 24 de desembre</p>
-                <p class="nota">Període habitual</p>
-                <p>La Seu, Palma</p>
-                <a href="#">Veure la festa →</a>
-            </article>
-        </div>
-        <p><a href="#">Veure totes les de desembre de 2026 →</a></p>
-    </section>
 
     <!-- Festes destacades -->
     <section>
-        <h2>Festes destacades</h2>
-        <p><a href="Festes.html">Veure totes →</a></p>
-        <div class="presentacion">
+        <div class="seccio-capcalera">
+            <h2>Festes destacades</h2>
+            <a class="enllac-mes" href="Festes.html">Veure totes les festes →</a>
+        </div>
+        <div class="grid-cards">
             <article class="ficha">
-                <p class="nota">Tradicions religioses i culturals</p>
-                <h2>Cant de la Sibil·la a la Seu</h2>
-                <p class="etiqueta">Nit del 24 de desembre</p>
-                <p class="nota">Període habitual</p>
-                <p>La Seu, Palma</p>
-                <a href="#">Veure la festa →</a>
-            </article>
-            <article class="ficha">
-                <p class="nota">Foguerons i dimonis</p>
-                <h2>Sant Antoni a sa Pobla</h2>
-                <p class="etiqueta">16 i 17 de gener</p>
-                <p class="nota">Període habitual</p>
-                <p>sa Pobla</p>
-                <a href="#">Veure la festa →</a>
-            </article>
-            <article class="ficha">
-                <p class="nota">Festes populars</p>
+                <img class="foto_festa" src="https://sa-festa.vercel.app/fotos/es-firo-soller.jpg" alt="Es Firó de Sóller" loading="lazy">
+                <span class="badge">Festes populars</span>
                 <h2>Es Firó</h2>
                 <p class="etiqueta">Dilluns posterior al segon diumenge de maig</p>
-                <p class="nota">Període habitual</p>
-                <p>Sóller i Port de Sóller</p>
-                <a href="#">Veure la festa →</a>
+                <p class="nota">Sóller i Port de Sóller</p>
+                <div class="ficha-peu">
+                    <a class="boton verde" href="Festes.html?cerca=Fir">Veure la festa →</a>
+                </div>
+            </article>
+
+            <article class="ficha">
+                <img class="foto_festa" src="https://sa-festa.vercel.app/fotos/sant-antoni-sa-pobla.jpg" alt="Sant Antoni a sa Pobla" loading="lazy">
+                <span class="badge badge-vermell">Foguerons i dimonis</span>
+                <h2>Sant Antoni a sa Pobla</h2>
+                <p class="etiqueta">16 i 17 de gener</p>
+                <p class="nota">sa Pobla</p>
+                <div class="ficha-peu">
+                    <a class="boton verde" href="Festes.html?cerca=Pobla">Veure la festa →</a>
+                </div>
+            </article>
+
+            <article class="ficha">
+                <img class="foto_festa" src="https://sa-festa.vercel.app/fotos/cant-de-la-sibilla.jpg" alt="Cant de la Sibil·la a la catedral de Mallorca" loading="lazy">
+                <span class="badge">Tradicions religioses i culturals</span>
+                <h2>Cant de la Sibil·la</h2>
+                <p class="etiqueta">Nit del 24 de desembre</p>
+                <p class="nota">Esglésies de tot Mallorca</p>
+                <div class="ficha-peu">
+                    <a class="boton verde" href="Festes.html?cerca=Sibil">Veure la festa →</a>
+                </div>
             </article>
         </div>
     </section>
 
     <!-- Properes festes -->
     <section>
-        <h2>Properes festes</h2>
-        <div class="presentacion">
+        <div class="seccio-capcalera">
+            <h2>Properes tradicions</h2>
+            <a class="enllac-mes" href="Festes.html">Explorar catàleg complet →</a>
+        </div>
+        <div class="grid-cards">
             <article class="ficha">
-                <p class="nota">Foguerons i dimonis</p>
+                <img class="foto_festa" src="https://sa-festa.vercel.app/fotos/sant-antoni-arta.jpg" alt="Sant Antoni a Artà" loading="lazy">
+                <span class="badge badge-vermell">Foguerons i dimonis</span>
                 <h2>Sant Antoni a Artà</h2>
                 <p class="etiqueta">16 de gener i matí del 17</p>
-                <p class="nota">Període habitual</p>
-                <p>Artà</p>
-                <a href="#">Veure la festa →</a>
+                <p class="nota">Artà</p>
+                <div class="ficha-peu">
+                    <a class="enllac-mes" href="Sant_antoni_arta.html">Veure fitxa →</a>
+                </div>
             </article>
+
             <article class="ficha">
-                <p class="nota">Música i ball tradicional</p>
-                <h2>Sant Honorat i els Cossiers</h2>
-                <p class="etiqueta">16 de gener</p>
-                <p class="nota">Període habitual</p>
-                <p>Algaida</p>
-                <a href="#">Veure la festa →</a>
-            </article>
-            <article class="ficha">
-                <p class="nota">Foguerons i dimonis</p>
+                <img class="foto_festa" src="imagenes/sant_sebastia_palma.jpg" alt="Drac de na Coca de Sant Sebastià" loading="lazy">
+                <span class="badge badge-vermell">Foguerons i dimonis</span>
                 <h2>Sant Sebastià</h2>
                 <p class="etiqueta">Revetla del 19 de gener i festa del 20</p>
-                <p class="nota">Període habitual</p>
-                <p>Palma</p>
-                <a href="#">Veure la festa →</a>
+                <p class="nota">Palma</p>
+                <div class="ficha-peu">
+                    <a class="enllac-mes" href="Sant_sebastia_palma.html">Veure fitxa →</a>
+                </div>
             </article>
+
             <article class="ficha">
-                <p class="nota">Fires i mercats</p>
+                <img class="foto_festa" src="https://sa-festa.vercel.app/fotos/fira-del-fang.jpg" alt="Fira del Fang a Marratxí" loading="lazy">
+                <span class="badge">Fires i mercats</span>
                 <h2>Fira del Fang</h2>
                 <p class="etiqueta">Habitualment al març</p>
-                <p class="nota">Període habitual</p>
-                <p>Sant Marçal, Marratxí</p>
-                <a href="#">Veure la festa →</a>
+                <p class="nota">Sant Marçal, Marratxí</p>
+                <div class="ficha-peu">
+                    <a class="enllac-mes" href="Festes.html?cerca=Fang">Veure al catàleg →</a>
+                </div>
             </article>
         </div>
     </section>
 
     <!-- Descobreix per tipus -->
     <section>
-        <h2>Descobreix per tipus</h2>
-        <div class="presentacion">
-            <a class="ficha" href="#">
+        <div class="seccio-capcalera">
+            <h2>Descobreix per tipus</h2>
+        </div>
+        <div class="grid-tipus">
+            <a class="ficha" href="Festes.html?tipus=Festes%20populars">
+                <span class="badge">Categoria</span>
                 <h2>Festes populars</h2>
-                <p>Celebracions de poble, patrons i recreacions històriques.</p>
-                <p class="nota">4 festes</p>
+                <p class="nota">Celebracions de poble, patrons i recreacions històriques.</p>
             </a>
-            <a class="ficha" href="#">
+            <a class="ficha" href="Festes.html?tipus=Foguerons%20i%20dimonis">
+                <span class="badge badge-vermell">Categoria</span>
                 <h2>Foguerons i dimonis</h2>
-                <p>Foc, correfocs, torrades i dimonis pels carrers.</p>
-                <p class="nota">3 festes</p>
+                <p class="nota">Foc, correfocs, torrades i dimonis pels carrers.</p>
             </a>
-            <a class="ficha" href="#">
+            <a class="ficha" href="Festes.html?tipus=Fires%20i%20mercats">
+                <span class="badge">Categoria</span>
                 <h2>Fires i mercats</h2>
-                <p>Fires de tardor, ceràmica, artesania i mercats d'època.</p>
-                <p class="nota">2 festes</p>
+                <p class="nota">Fires de tardor, ceràmica, artesania i mercats d’època.</p>
             </a>
-        </div>
-        <div class="presentacion">
-            <a class="ficha" href="#">
+            <a class="ficha" href="Festes.html?tipus=M%C3%BAsica%20i%20ball%20tradicional">
+                <span class="badge">Categoria</span>
                 <h2>Música i ball tradicional</h2>
-                <p>Cossiers, cavallets, xeremiers i cants transmesos de generació en generació.</p>
-                <p class="nota">4 festes</p>
+                <p class="nota">Cossiers, cavallets, xeremiers i cants transmesos de generació en generació.</p>
             </a>
-            <a class="ficha" href="#">
+            <a class="ficha" href="Festes.html?tipus=Gastronomia%20i%20verema">
+                <span class="badge">Categoria</span>
                 <h2>Gastronomia i verema</h2>
-                <p>El vi, la terra i les taules compartides al carrer.</p>
-                <p class="nota">2 festes</p>
+                <p class="nota">El vi, la terra i les taules compartides al carrer.</p>
             </a>
-            <a class="ficha" href="#">
+            <a class="ficha" href="Festes.html?tipus=Tradicions%20religioses%20i%20culturals">
+                <span class="badge">Categoria</span>
                 <h2>Tradicions religioses i culturals</h2>
-                <p>Ritus, processons i commemoracions amb segles d'història.</p>
-                <p class="nota">7 festes</p>
+                <p class="nota">Ritus, processons i commemoracions amb segles d’història.</p>
             </a>
-        </div>
-    </section>
-
-    <!-- Calendari i mapa -->
-    <section>
-        <div class="presentacion">
-            <div class="ficha">
-                <h2>Calendari</h2>
-                <p class="etiqueta">Desembre de 2026</p>
-                <div class="filtros">
-                    <div class="campo">
-                        <label for="mes">Mes</label>
-                        <select id="mes" name="mes">
-                            <option>Desembre de 2026</option>
-                            <option>Gener de 2027</option>
-                            <option>Febrer de 2027</option>
-                        </select>
-                    </div>
-                    <div class="campo">
-                        <label for="dia">Dia</label>
-                        <input type="date" id="dia" name="dia" value="2026-12-15">
-                    </div>
-                </div>
-                <p><a href="#">Obre el calendari complet →</a></p>
-            </div>
-            <div class="ficha">
-                <h2>Mapa</h2>
-                <p class="nota">© Col·laboradors d'OpenStreetMap</p>
-                <p><a href="#">Obre el mapa i la llista de llocs →</a></p>
-            </div>
         </div>
     </section>
 
     <!-- Un sol lloc -->
-    <section>
-        <div class="presentacion">
-            <div class="informacion">
-                <h2>Un sol lloc per a tot allò que està repartit</h2>
-                <p>La informació de les festes està escampada entre webs municipals, programes en PDF, cartells i xarxes socials. Sa Festa la reuneix i n'explica el context, sempre amb les fonts a la vista.</p>
-                <p><a href="#">Com treballam →</a></p>
-            </div>
+    <section class="banda-suau">
+        <div class="informacion">
+            <h2>Un sol lloc per a tot allò que està repartit</h2>
+            <p>La informació de les festes està escampada entre webs municipals, programes en PDF, cartells i xarxes socials. Sa Festa la reuneix i n’explica el context, sempre amb les fonts a la vista.</p>
+            <p><a class="enllac-mes" href="Sobre_safesta.html">Com treballam →</a></p>
+        </div>
+        <div class="grid-criteris">
             <div class="aviso">
                 <p class="etiqueta">Data confirmada</p>
-                <p>Una font publicada indica el dia d'aquesta edició.</p>
+                <p class="nota">Una font oficial publicada indica les dates de celebració de la festa.</p>
             </div>
             <div class="aviso">
                 <p class="etiqueta">Període habitual</p>
-                <p>Quan se sol celebrar. No confirma cap edició futura.</p>
+                <p class="nota">Quan se sol celebrar tradicionalment, de manera orientativa.</p>
             </div>
             <div class="aviso">
                 <p class="etiqueta">Cancel·lada o ajornada</p>
-                <p>Ho indicam clarament i no la presentam com a propera.</p>
+                <p class="nota">Ho indicam clarament per evitar desplaçaments innecessaris.</p>
             </div>
         </div>
     </section>
@@ -248,27 +213,21 @@
 <footer>
     <div class="contenedor pie">
         <div class="footer-presentacion">
-            <img class="img-footer" src="imagenes/Safesta_letras.png" alt="Sa Festa">
-            <p>Sa Festa reuneix en un sol lloc les festes, les fires i les tradicions dels pobles de Mallorca. És un projecte independent: no és l'agenda oficial de cap institució. Comprova sempre el programa de cada organització abans d'anar-hi.</p>
+            <img class="img-footer" src="imagenes/Safesta_siurell.png" alt="Sa Festa · Siurell">
+            <p>Sa Festa reuneix en un sol lloc les festes, les fires i les tradicions dels pobles de Mallorca. És un projecte independent col·laboratiu entre ESDIB i Sant Josep Obrer (Grup 8).</p>
         </div>
         <div class="footer-columna">
             <h2>Explora</h2>
-            <a href="#">Inici</a>
+            <a href="index.html">Inici</a>
             <a href="Festes.html">Festes</a>
-            <a href="#">Calendari</a>
-            <a href="#">Mapa</a>
+            <a href="Sant_antoni_arta.html">Sant Antoni a Artà</a>
+            <a href="Sant_sebastia_palma.html">Sant Sebastià</a>
         </div>
         <div class="footer-columna">
             <h2>El projecte</h2>
-            <a href="#">Sobre Sa Festa</a>
-            <a href="#">Fonts i criteri editorial</a>
-            <a href="#">Crèdits de les imatges</a>
-            <a href="#">Contacte</a>
-        </div>
-        <div class="footer-columna">
-            <h2>Legal</h2>
-            <a href="#">Privacitat</a>
-            <a href="#">Condicions d'ús</a>
+            <a href="Sobre_safesta.html">Sobre Sa Festa</a>
+            <a href="Contacte.html">Contacte</a>
+            <a href="backend.html">Gestió de festes (Admin)</a>
         </div>
     </div>
 </footer>

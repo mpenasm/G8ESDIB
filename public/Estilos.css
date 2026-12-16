@@ -1,20 +1,44 @@
-/* Base y tipografía */
+/* ==========================================================================
+   Sa Festa · Fulla d'estils oficial (Mobile-first · Paleta ESDIB)
+   ========================================================================== */
+
+:root {
+    --fons: #f8f6ed;
+    --superficie: #fffdf8;
+    --superficie-suau: #edf0e7;
+    --superficie-filtre: #e6ecdf;
+    --verd: #275c35;
+    --verd-fosc: #183c23;
+    --verd-text-suau: #4a6b52;
+    --vermell: #b92318;
+    --vermell-fosc: #931b12;
+    --vora: #d5ddcf;
+    --ombra: 0 2px 12px rgba(39, 92, 53, 0.06);
+    --ombra-hover: 0 10px 24px rgba(39, 92, 53, 0.12);
+    --radi: 14px;
+}
+
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    background-color: #f8f6ed;
-    color: #275c35;
-    font-family: 'Inter', sans-serif;
+    background-color: var(--fons);
+    color: var(--verd);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
 }
 
 .contenedor {
-    width: 90%;
-    max-width: 1200px;
+    width: 92%;
+    max-width: 1180px;
     margin: 0 auto;
 }
 
@@ -25,83 +49,194 @@ img {
 }
 
 a {
-    color: #275c35;
+    color: var(--verd);
+    transition: color 0.15s ease;
 }
 
-a:hover, a:focus {
-    color: #b92318;
+a:hover,
+a:focus-visible {
+    color: var(--vermell);
 }
 
-h1, h2 {
-    font-family: 'Fraunces', serif;
+h1, h2, h3 {
+    font-family: 'Fraunces', Georgia, serif;
     line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--verd);
 }
 
 h1 {
-    font-size: 2.5rem;
+    font-size: clamp(2.1rem, 4.5vw, 3.4rem);
     margin: 0 0 1rem;
+    font-weight: 700;
 }
 
 h2 {
-    font-size: 2rem;
-    margin: 0 0 1.25rem;
+    font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+    margin: 0 0 1rem;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem;
 }
 
 p {
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.15rem;
 }
 
-/* Cabecera */
+/* ==========================================================================
+   Cabecera y navegación
+   ========================================================================== */
 header {
-    border-bottom: 1px solid #d5ddcf;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: rgba(248, 246, 237, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--vora);
 }
 
 .cabecera {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.5rem;
-    padding: 1.5rem 0;
+    gap: 1rem;
+    padding: 1rem 0;
 }
 
 .img-header {
-    width: 150px;
+    width: 142px;
 }
 
 nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
 }
 
 nav a {
     display: inline-block;
-    padding: 0.5rem 0;
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
     font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background-color: var(--superficie-suau);
+    color: var(--vermell);
     text-decoration: none;
 }
 
-nav a:hover, nav a:focus {
-    text-decoration: underline;
+nav a.actiu {
+    background-color: var(--verd);
+    color: #ffffff;
 }
 
-/* Presentación de la fiesta */
-main {
-    padding: 2.5rem 0 4rem;
-}
-
-.ruta, .nota {
+nav a.nav-admin {
+    border: 1px solid var(--vora);
+    background-color: var(--superficie);
     font-size: 0.875rem;
 }
 
+/* ==========================================================================
+   Main, textos y badges
+   ========================================================================== */
+main {
+    padding: 2rem 0 4.5rem;
+}
+
 .ruta {
-    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vermell);
+    margin-bottom: 0.75rem;
+}
+
+.ruta a {
+    color: var(--vermell);
+    text-decoration: none;
+}
+
+.ruta a:hover {
+    text-decoration: underline;
 }
 
 .subtitulo {
+    font-size: 1.125rem;
+    color: var(--verd-text-suau);
+    max-width: 68ch;
     margin-bottom: 2rem;
 }
 
+.nota {
+    font-size: 0.85rem;
+    color: var(--verd-text-suau);
+}
+
+.etiqueta {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--verd);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background-color: var(--superficie-filtre);
+    color: var(--verd);
+    width: fit-content;
+}
+
+.badge-vermell {
+    background-color: #fbeae8;
+    color: var(--vermell);
+}
+
+.badge-verd {
+    background-color: var(--verd);
+    color: #ffffff;
+}
+
+.seccio-capcalera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.seccio-capcalera h2 {
+    margin: 0;
+}
+
+.enllac-mes {
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--vermell);
+}
+
+.enllac-mes:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Hero / Presentación y tarjetas
+   ========================================================================== */
 .presentacion {
     display: flex;
     flex-direction: column;
@@ -110,7 +245,13 @@ main {
 
 .foto_festa {
     width: 100%;
-    border-radius: 12px;
+    border-radius: var(--radi);
+    object-fit: cover;
+    box-shadow: var(--ombra);
+}
+
+.imagen-festa .foto_festa {
+    aspect-ratio: 16 / 10;
 }
 
 .imagen-festa .nota {
@@ -118,83 +259,180 @@ main {
 }
 
 .ficha {
+    display: flex;
+    flex-direction: column;
     padding: 1.5rem;
-    background-color: #edf0e7;
-    border: 1px solid #d5ddcf;
-    border-radius: 12px;
+    background-color: var(--superficie);
+    border: 1px solid var(--vora);
+    border-radius: var(--radi);
+    box-shadow: var(--ombra);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+article.ficha:hover,
+a.ficha:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ombra-hover);
+    border-color: #b7c7af;
+}
+
+a.ficha {
+    text-decoration: none;
+    color: inherit;
 }
 
 .ficha h2 {
-    font-size: 1.75rem;
+    font-size: 1.45rem;
+    margin: 0.35rem 0 0.6rem;
 }
 
-.etiqueta {
-    font-size: 0.875rem;
-    font-weight: 700;
+.ficha .foto_festa {
+    aspect-ratio: 16 / 10;
+    margin-bottom: 1rem;
+    box-shadow: none;
 }
 
+.ficha-peu {
+    margin-top: auto;
+    padding-top: 0.85rem;
+}
+
+/* Grids de tarjetas (mobile-first) */
+.grid-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.grid-tipus {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+}
+
+.grid-criteris {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+}
+
+/* ==========================================================================
+   Botones
+   ========================================================================== */
 .botones {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.65rem;
+}
+
+.botones-fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
 }
 
 .boton {
-    display: inline-block;
-    padding: 0.875rem 1.25rem;
-    border: 1px solid #275c35;
-    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--verd);
+    border-radius: 8px;
     text-align: center;
+    font-family: inherit;
+    font-size: 0.95rem;
     font-weight: 600;
     text-decoration: none;
-    color: white;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.boton:active {
+    transform: translateY(1px);
 }
 
 .rojo {
-    background-color: #b92318;
-    border-color: #b92318;
+    background-color: var(--vermell);
+    border-color: var(--vermell);
+}
+
+.rojo:hover,
+.rojo:focus-visible {
+    background-color: var(--vermell-fosc);
+    border-color: var(--vermell-fosc);
+    color: #ffffff;
 }
 
 .verde {
-    background-color: #275c35;
+    background-color: var(--verd);
+    border-color: var(--verd);
 }
 
-.boton:hover, .boton:focus {
-    background-color: #183c23;
-    border-color: #183c23;
-    color: white;
-    text-decoration: underline;
+.verde:hover,
+.verde:focus-visible {
+    background-color: var(--verd-fosc);
+    border-color: var(--verd-fosc);
+    color: #ffffff;
 }
 
-/* Texto y secciones */
+.boton-suau {
+    background-color: var(--superficie-suau);
+    border-color: var(--vora);
+    color: var(--verd);
+    padding: 0.55rem 0.95rem;
+    font-size: 0.88rem;
+}
+
+.boton-suau:hover,
+.boton-suau:focus-visible {
+    background-color: var(--verd);
+    border-color: var(--verd);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Secciones, avisos y formularios
+   ========================================================================== */
 .informacion {
-    max-width: 800px;
+    max-width: 780px;
 }
 
 section {
-    padding-top: 3rem;
+    padding-top: 3.25rem;
+}
+
+section.banda-suau {
+    margin-top: 3.25rem;
+    padding: 2rem;
+    background-color: var(--superficie-suau);
+    border: 1px solid var(--vora);
+    border-radius: var(--radi);
 }
 
 .aviso {
-    padding: 1.5rem;
-    border-left: 4px solid #b92318;
-    background-color: white;
+    padding: 1.25rem 1.4rem;
+    border-left: 4px solid var(--vermell);
+    border-radius: 0 10px 10px 0;
+    background-color: var(--superficie);
+    box-shadow: var(--ombra);
+    margin-bottom: 1.25rem;
 }
 
 .aviso p:last-child {
     margin-bottom: 0;
 }
 
-/* Filtros */
 .filtros {
-    padding: 1.5rem;
-    background-color: #e4ebdc;
-    border: 1px solid #d5ddcf;
-    border-radius: 12px;
+    padding: 1.4rem;
+    background-color: var(--superficie-filtre);
+    border: 1px solid var(--vora);
+    border-radius: var(--radi);
 }
 
 .campo {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.1rem;
 }
 
 .campo:last-child {
@@ -203,20 +441,31 @@ section {
 
 .filtros label {
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
     font-weight: 700;
+    font-size: 0.9rem;
 }
 
 .filtros input,
 .filtros select,
+.filtros textarea,
 .ordenar select {
     width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1px solid #275c35;
-    border-radius: 6px;
-    background-color: white;
-    color: #275c35;
+    padding: 0.72rem 0.95rem;
+    border: 1px solid #9ab19e;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: var(--verd);
     font: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.filtros input:focus,
+.filtros select:focus,
+.filtros textarea:focus {
+    outline: none;
+    border-color: var(--verd);
+    box-shadow: 0 0 0 3px rgba(39, 92, 53, 0.14);
 }
 
 .buscador {
@@ -228,18 +477,22 @@ section {
     left: 0.875rem;
     top: 50%;
     transform: translateY(-50%);
+    color: var(--verd-text-suau);
+    pointer-events: none;
 }
 
 .buscador input {
-    padding-left: 2.75rem;  /* hueco para la lupa */
+    padding-left: 2.65rem;
 }
 
-
-/* Pie de página */
+/* ==========================================================================
+   Pie de página
+   ========================================================================== */
 footer {
-    padding: 3rem 0;
-    background-color: #275c35;
-    color: white;
+    padding: 3.5rem 0;
+    background-color: var(--verd);
+    color: #f8f6ed;
+    border-top: 4px solid var(--vermell);
 }
 
 .pie {
@@ -249,58 +502,69 @@ footer {
 }
 
 .img-footer {
-    width: 150px;
-    margin-bottom: 1.5rem;
-    border-radius: 6px;
+    width: 140px;
+    margin-bottom: 1.25rem;
+    border-radius: 8px;
+    background-color: #f8f6ed;
+    padding: 0.45rem;
 }
 
 .footer-columna {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.65rem;
 }
 
 footer h2 {
-    font-size: 1.25rem;
-    margin-bottom: 0.5rem;
+    font-size: 1.15rem;
+    color: #ffffff;
+    margin-bottom: 0.35rem;
 }
 
-footer p, footer a {
-    font-size: 0.875rem;
+footer p,
+footer a {
+    font-size: 0.9rem;
+    color: rgba(248, 246, 237, 0.9);
 }
 
 footer a {
-    color: white;
     text-decoration: none;
 }
 
-footer a:hover, footer a:focus {
-    color: white;
+footer a:hover,
+footer a:focus-visible {
+    color: #ffffff;
     text-decoration: underline;
 }
 
-.footer-contenedor{
-    flex-direction: flex-end;
-}
-
-/* A partir de 768 px, imagen y ficha comparten una fila. */
+/* ==========================================================================
+   Breakpoints Responsive (768px y 1024px)
+   ========================================================================== */
 @media (min-width: 48rem) {
-    h1 {
-        font-size: 3.5rem;
-    }
-
     .presentacion {
         flex-direction: row;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 2rem;
     }
 
     .imagen-festa {
-        flex: 2 1 0;
+        flex: 1.45 1 0;
     }
 
-    .ficha {
+    .presentacion > .ficha {
         flex: 1 1 0;
+    }
+
+    .grid-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-tipus {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-criteris {
+        grid-template-columns: repeat(3, 1fr);
     }
 
     .pie {
@@ -324,6 +588,14 @@ footer a:hover, footer a:focus {
     }
 
     main {
-        padding-top: 3.5rem;
+        padding-top: 3rem;
+    }
+
+    .grid-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-tipus {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
